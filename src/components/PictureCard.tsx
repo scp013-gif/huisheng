@@ -6,9 +6,10 @@ interface PictureCardProps {
   word: string;
   audio: string;
   onUpdateImage: (data: string) => void;
+  loading:boolean;
 }
 
-const PictureCard: React.FC<PictureCardProps> = ({ word, audio, onUpdateImage }) => {
+const PictureCard: React.FC<PictureCardProps> = ({ word, audio, onUpdateImage,loading }) => {
   const [imgPreview, setImgPreview] = useState(defaultCameraImg);
 
   const updateImageData = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -42,9 +43,10 @@ const PictureCard: React.FC<PictureCardProps> = ({ word, audio, onUpdateImage })
         className="input"
         accept="image/*"
         onChange={updateImageData}
+        disabled={loading}
       />
-      <label htmlFor="selecteImage" className="upload">
-        <img src={imgPreview} alt="camera" className="img" />
+      <label htmlFor="selecteImage" className="upload" style={{ cursor: loading ? 'not-allowed' : 'pointer' }}>
+        <img src={imgPreview} alt="camera" className="img" style={{ cursor: loading ? 'not-allowed' : 'pointer' }} />
       </label>
       <div className="word">{word}</div>
       {audio && (

@@ -23,8 +23,10 @@ function App() {
   const [detailExpand, setDetailExpand] = useState(false);
   const [explainations, setExplainations] = useState<string[]>([]);
   const [expReply, setExpReply] = useState<string[]>([]);
+  const [loading, setLoading] = useState(false);
 
   const update = async (imageData: string) => {
+    setLoading(true);
     setImagePreview(imageData);
     const endpoint = import.meta.env.VITE_KIMI_API_ENDPOINT + '/chat/completions';
     const headers = {
@@ -78,6 +80,8 @@ function App() {
     } catch (error) {
       console.error('Error updating:', error);
       setWord('分析失败');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -87,7 +91,7 @@ function App() {
 
   return (
     <div className="container">
-      <PictureCard word={word} audio={audio} onUpdateImage={handleSubmit} />
+      <PictureCard word={word} audio={audio} onUpdateImage={handleSubmit} loading={loading}/>
       <div className="output">
         <div>{sentence}</div>
         <div className="details">
